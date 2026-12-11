@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- GTM HEAD: Paste your exact Google Tag Manager <script> snippet here. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fresh Lab | Measurement Sandbox</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f8f7;color:#17352f;font:16px/1.5 system-ui,-apple-system,sans-serif}header{border-bottom:1px solid #d8e4df;background:#fff}nav,main{max-width:1000px;margin:auto;padding:20px 24px}nav{display:flex;align-items:center;justify-content:space-between;gap:12px}nav strong{font-size:23px;letter-spacing:-1px}.pill{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#356c60}h1{font-size:clamp(30px,5vw,49px);line-height:1.08;letter-spacing:-2px;margin:12px 0}h2{font-size:22px;margin:0 0 10px}p{margin:8px 0 16px;color:#46635c}.intro{padding:18px 0 24px}.layout{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}.card{background:white;border:1px solid #d8e4df;border-radius:18px;padding:24px}.product{display:flex;gap:20px;align-items:center;margin-bottom:20px}.art{width:120px;height:146px;flex:none;display:grid;place-items:center;background:#e6f3ef;border-radius:15px}.price{font-size:28px;font-weight:750;margin:4px 0}button{border:1px solid #24685a;background:#24685a;color:white;padding:12px 16px;border-radius:9px;font:600 14px system-ui;cursor:pointer;text-align:center}button.secondary{background:white;color:#24685a}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible{outline:3px solid #c78a36;outline-offset:3px}.actions{display:grid;gap:9px}.line{display:flex;justify-content:space-between;gap:12px;padding:8px 0}.line.total{border-top:1px solid #d8e4df;font-weight:700}.notice{background:#edf5f1;border-radius:10px;padding:12px;font-size:14px;color:#31594f;min-height:46px}.wide{grid-column:1/-1}.log{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:#142e29;color:#d5f5e8;border-radius:10px;padding:14px;max-height:310px;overflow:auto;font:12px/1.6 ui-monospace,monospace}.small{font-size:13px}.loghead{display:flex;align-items:center;justify-content:space-between;gap:12px}.loghead button{padding:7px 12px}footer{padding:20px 0;color:#46635c;font-size:12px}@media(max-width:650px){.layout{grid-template-columns:1fr}.wide{grid-column:auto}.product{gap:12px}.art{width:95px}.card{padding:18px}nav,main{padding:16px}}
+</style>
+<script>window.dataLayer = window.dataLayer || [];</script>
+</head>
+<body>
+<!-- GTM BODY: Paste your exact Google Tag Manager <noscript> snippet here, directly after the opening body tag. -->
+<header><nav><strong>fresh lab.</strong><span class="pill">Measurement sandbox · CAD</span><span>Cart <strong id="cart-badge">0</strong></span></nav></header>
+<main>
+<section class="intro"><span class="pill">Practice store / no real transactions</span><h1>Clean laundry. Clear signals.</h1><p>Test an end-to-end measurement setup with simulated shopping and lead events. No payment, accounts or personal data collected by this page.</p></section>
+<div class="layout">
+<section class="card"><div class="product"><div class="art"><svg viewBox="0 0 100 130" width="90" height="120" aria-label="Illustration of a detergent bottle" role="img"><rect x="36" y="5" width="32" height="17" rx="4" fill="#17352f"/><path d="M35 22h34l10 20v67q0 13-13 13H24q-13 0-13-13V57q0-13 12-20z" fill="#418f7d"/><rect x="48" y="31" width="21" height="26" rx="9" fill="#e6f3ef"/><rect x="21" y="68" width="48" height="36" rx="5" fill="#f4fbf6"/><text x="45" y="83" text-anchor="middle" font-size="9" font-weight="bold" fill="#17352f">FRESH</text><text x="45" y="94" text-anchor="middle" font-size="7" fill="#17352f">LAUNDRY</text></svg></div><div><span class="pill">Demo product</span><h2>Premium detergent</h2><p>Fresh linen · 32 loads</p><div class="price">$24.99</div></div></div><div class="actions"><button id="view" class="secondary">View product details</button><button id="add">Add to cart</button></div><p class="small">The product is fictional. Every interaction is a test.</p></section>
+<section class="card"><h2>Shopping cart</h2><div class="line"><span>Quantity</span><strong id="quantity">0</strong></div><div class="line total"><span>Subtotal</span><strong id="subtotal">$0.00</strong></div><div class="actions"><button id="checkout" disabled>Begin checkout</button><button id="purchase" disabled>Simulate purchase</button><button id="reset" class="secondary">Reset cart</button></div><p class="notice" id="status" role="status" aria-live="polite">Add a product to start.</p></section>
+<section class="card wide"><span class="pill">Lead generation</span><h2>Request a sample coupon</h2><p>Simulate a successful lead without entering an email address or sending any personal information.</p><button id="lead">Simulate coupon registration</button></section>
+<section class="card wide"><div class="loghead"><h2>Live dataLayer event log</h2><button id="clear" class="secondary">Clear log</button></div><p class="small">These are events pushed by this demo, not confirmation that GA4 or Ads received them. Use GTM Preview and GA4 DebugView to verify transmission. GA4 page_view is generated by the Google tag when configured, not manually here.</p><pre class="log" id="log" aria-live="polite">Ready. Interact with the store to generate events.</pre></section>
+</div><footer>Educational sandbox. Use only a separate test GTM container, GA4 property and Ads account. This demo is not a production consent implementation; do not invite public traffic or use real customer data.</footer>
+</main>
+<script>
+(() => {
+const price=24.99; const product={item_id:'DEMO-001',item_name:'Premium Laundry Detergent',item_brand:'Fresh Lab',item_category:'Laundry',price};
+let qty=0,started=false;const lines=[];const el=id=>document.getElementById(id);const cash=n=>'$'+n.toFixed(2);const value=n=>Math.round(price*n*100)/100;
+function push(name,payload){const event={event:name,...payload};if(payload.ecommerce)window.dataLayer.push({ecommerce:null});window.dataLayer.push(event);lines.unshift(JSON.stringify(event,null,2));el('log').textContent=lines.join('\n\n');}
+function ecommerce(name,n,extra={}){push(name,{ecommerce:{currency:'CAD',value:value(n),items:[{...product,quantity:n}],...extra}});}
+function render(message){el('quantity').textContent=qty;el('cart-badge').textContent=qty;el('subtotal').textContent=cash(value(qty));el('checkout').disabled=qty===0||started;el('purchase').disabled=qty===0||!started;el('status').textContent=message;}
+el('view').onclick=()=>{ecommerce('view_item',1);render('Product details viewed.');};
+el('add').onclick=()=>{qty++;started=false;ecommerce('add_to_cart',1);render('Product added to cart.');};
+el('checkout').onclick=()=>{if(!qty||started)return;started=true;ecommerce('begin_checkout',qty);render('Checkout started. Ready for simulated purchase.');};
+el('purchase').onclick=()=>{if(!qty||!started)return;const id='DEMO-'+(globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2));ecommerce('purchase',qty,{transaction_id:id,tax:0,shipping:0});qty=0;started=false;render('Simulated purchase complete. Transaction: '+id);};
+el('lead').onclick=()=>{push('generate_lead',{currency:'CAD',value:5,lead_type:'sample_coupon'});render('Simulated coupon registration complete.');};
+el('reset').onclick=()=>{qty=0;started=false;render('Cart reset.');};el('clear').onclick=()=>{lines.length=0;el('log').textContent='Log cleared. Existing dataLayer events are not deleted.';};
+})();
+</script>
+</body>
+</html>
